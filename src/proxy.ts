@@ -19,8 +19,8 @@ export default clerkMiddleware(async (auth, req) => {
     pathname === "/onboarding" ||
     pathname.startsWith("/onboarding/");
 
-  // Already logged in → redirect away from auth pages to dashboard
-  if (userId && isAuthRoute) {
+  // Already logged in → redirect away from auth pages or public landing page to dashboard
+  if (userId && (isAuthRoute || pathname === "/")) {
     return NextResponse.redirect(new URL("/dashboard", req.url));
   }
 
@@ -37,7 +37,7 @@ export default clerkMiddleware(async (auth, req) => {
 // Matcher: run on all routes except static files and Next.js internals
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|txt|xml)).*)",
     "/(api|trpc)(.*)",
   ],
 };

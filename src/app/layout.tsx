@@ -4,13 +4,16 @@ import { Manrope, Newsreader } from "next/font/google";
 import { ConvexClientProvider } from "@/components/convex-client-provider";
 import { SessionWatcher } from "@/components/auth/session-watcher";
 import { ThemeRippleOverlay } from "@/components/motion/theme-ripple-overlay";
+import { SITE_URL } from "@/lib/seo";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
+import { LANDING_COPY } from "@/locale/landing";
 import "./globals.css";
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
 const newsreader = Newsreader({
@@ -18,11 +21,34 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  display: "swap",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  title: "Ipon",
-  description: "Intentional Personal Finance & Savings",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: LANDING_COPY.seo.title,
+    template: LANDING_COPY.seo.titleTemplate,
+  },
+  description: LANDING_COPY.seo.description,
+  keywords: [...LANDING_COPY.seo.keywords],
+  openGraph: {
+    type: "website",
+    locale: "en_PH",
+    siteName: LANDING_COPY.brand.name,
+    title: LANDING_COPY.seo.ogTitle,
+    description: LANDING_COPY.seo.ogDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: LANDING_COPY.seo.ogTitle,
+    description: LANDING_COPY.seo.ogDescription,
+  },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
 };
 
 export default function RootLayout({

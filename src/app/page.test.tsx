@@ -1,11 +1,18 @@
 import "@testing-library/jest-dom";
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import Home, { metadata as homeMetadata } from "@/app/page";
 import { buildLandingJsonLd } from "@/lib/seo";
+import { __resetThemeForTests } from "@/lib/theme";
 import { LANDING_COPY } from "@/locale/landing";
 
 describe("Public Landing Page (/)", () => {
+  afterEach(() => {
+    __resetThemeForTests();
+    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.classList.remove("dark");
+    window.localStorage.clear();
+  });
   it("declares the homepage canonical URL on page metadata", () => {
     expect(homeMetadata.alternates?.canonical).toBe("/");
   });
@@ -71,5 +78,33 @@ describe("Public Landing Page (/)", () => {
     expect(jsonLdScript).not.toBeNull();
     const parsed = JSON.parse(jsonLdScript?.textContent ?? "{}");
     expect(parsed).toEqual(buildLandingJsonLd(LANDING_COPY.faq.items));
+  });
+
+  // landing-theme-toggle: allow visitors to cycle all four Ipon themes directly from the landing header
+  it("renders a >=44px theme toggle button that cycles across all four themes", () => {
+    render(<Home />);
+
+    const toggle = screen.getByTestId("landing-theme-toggle");
+    expect(toggle.className).toContain("min-h-[44px]");
+    expect(toggle).toHaveAttribute(
+      "aria-label",
+      `${LANDING_COPY.nav.themeTogglePrefix}: ${LANDING_COPY.nav.themeLabels.emeraldLight}`,
+    );
+
+    fireEvent.click(toggle);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("emerald");
+
+    fireEvent.click(toggle);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("charlotte");
+
+    fireEvent.click(toggle);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("charlotte");
+
+    fireEvent.click(toggle);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("emerald");
   });
 });

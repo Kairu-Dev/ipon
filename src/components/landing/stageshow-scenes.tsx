@@ -125,11 +125,11 @@ export function HorizonScene({
 
         <div className="mt-4 grid grid-cols-3 gap-2 border-t border-on-primary/20 pt-3 text-xs">
           <div>
-            <p className="text-on-primary/75">Income</p>
+            <p className="text-on-primary/85">Income</p>
             <p className="font-currency font-bold tabular-nums">₱15,000</p>
           </div>
           <div>
-            <p className="text-on-primary/75">Spent</p>
+            <p className="text-on-primary/85">Spent</p>
             <p
               key={`spent-${spentTotal}`}
               className="landing-toast-enter font-currency font-bold tabular-nums"
@@ -138,7 +138,7 @@ export function HorizonScene({
             </p>
           </div>
           <div>
-            <p className="text-on-primary/75">Saved</p>
+            <p className="text-on-primary/85">Saved</p>
             <p className="font-currency font-bold tabular-nums">₱3,000</p>
           </div>
         </div>
@@ -506,7 +506,7 @@ export function GoalsScene({ demoBeat, isPlaying }: GoalsSceneProps) {
           </p>
           {boostApplied && (
             <span className="landing-toast-enter rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-bold text-on-primary">
-              +₱1,500 quick deposit
+              +₱1,500 contribution
             </span>
           )}
         </div>

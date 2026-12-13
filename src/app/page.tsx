@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { IponMark } from "@/components/brand/ipon-mark";
 import { LandingScrollStageshow } from "@/components/landing/landing-scroll-stageshow";
+import { LandingThemeToggle } from "@/components/landing/landing-theme-toggle";
 import { buildLandingJsonLd } from "@/lib/seo";
 import { LANDING_COPY } from "@/locale/landing";
 
@@ -102,6 +103,10 @@ export default function Home() {
             >
               {LANDING_COPY.nav.faq}
             </a>
+            <span
+              aria-hidden="true"
+              className="mx-1 hidden h-5 w-px bg-outline-variant/50 md:block"
+            />
             <Link
               href="/login"
               className="landing-tactile inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-2.5 text-xs font-semibold text-on-surface hover:bg-surface-container-low sm:px-4 sm:text-sm"
@@ -119,6 +124,7 @@ export default function Home() {
                 </span>
               </span>
             </Link>
+            <LandingThemeToggle />
           </nav>
         </div>
       </header>

@@ -110,6 +110,39 @@ for (const [themeName, vars] of Object.entries(themes)) {
   }
 }
 
+const HERO_DARK_BLOCKS = [
+  {
+    name: "emerald-dark .horizon-hero-card",
+    regex: /\.dark \.horizon-hero-card,\s*:root\[data-theme="emerald"\]\.dark \.horizon-hero-card\s*\{([\s\S]*?)\}/,
+  },
+  {
+    name: "charlotte-dark .horizon-hero-card",
+    regex: /:root\[data-theme="charlotte"\]\.dark \.horizon-hero-card\s*\{([\s\S]*?)\}/,
+  },
+];
+
+for (const block of HERO_DARK_BLOCKS) {
+  const match = css.match(block.regex);
+  if (!match) {
+    failures.push(`[HERO] Missing CSS rule for ${block.name}`);
+    continue;
+  }
+  const onPrimary = match[1].match(/--theme-on-primary\s*:\s*(#[0-9a-fA-F]{3,6})/i)?.[1];
+  const bg = match[1].match(/background-color\s*:\s*(#[0-9a-fA-F]{3,6})/i)?.[1];
+  if (!onPrimary || !bg) {
+    failures.push(
+      `[HERO] ${block.name} must define both --theme-on-primary and background-color so dark-mode children (text-on-primary, PaydayHorizonRing) remain legible.`
+    );
+    continue;
+  }
+  const ratio = contrastRatio(onPrimary, bg);
+  if (ratio !== null && ratio < 4.5) {
+    failures.push(
+      `[HERO] ${block.name} (${onPrimary} on ${bg}) = ${ratio.toFixed(2)}:1 (min 4.5:1)`
+    );
+  }
+}
+
 const TSX_RULES = [
   {
     name: "primary-fixed-dim without horizon-hero-label",

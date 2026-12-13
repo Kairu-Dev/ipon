@@ -4,7 +4,7 @@
 
 ## Core Features
 - **Payday Safe-to-Spend & Horizon Ring**: Calculates daily and cycle-level discretionary spending limits synced to 15th/30th or custom paydays.
-- **Anti-Drift Wallets**: Tracks Cash, GCash, Maya, and bank account balances separately with transfer support so balances stay accurate.
+- **Anti-Drift Wallets**: Manually track Cash, GCash, Maya, and bank account balances separately (no bank linking or auto-sync required) with transfer logging so balances stay accurate.
 - **100% Local Receipt & Statement Importer**: Parses CSV, Excel (XLSX), PDF bank statements, and receipt photos entirely inside the user's browser using deterministic rules and client-side OCR. Raw statement rows are never sent to external LLMs.
 - **Inline Budgets & Savings Goals**: Manage monthly category limits, track goal progress, and log transactions in Philippine Pesos (₱).
 

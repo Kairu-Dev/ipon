@@ -75,6 +75,13 @@ export const LANDING_COPY = {
     signIn: "Sign In",
     getStartedShort: "Get Started",
     getStartedSuffix: " Free",
+    themeTogglePrefix: "Switch theme",
+    themeLabels: {
+      emeraldLight: "Emerald Light",
+      emeraldDark: "Emerald Dark",
+      charlotteLight: "Charlotte Horizon",
+      charlotteDark: "Charlotte Night",
+    },
   },
   hero: {
     eyebrow: "Built for Filipino students & young professionals",
@@ -116,7 +123,7 @@ export const LANDING_COPY = {
         id: "goals",
         index: "04",
         tabLabel: "Goals",
-        caption: "Savings milestones & quick deposits",
+        caption: "Savings milestones & quick contributions",
       },
       {
         id: "budget",
@@ -148,7 +155,7 @@ export const LANDING_COPY = {
       transferButtonDefault: "Preview ₱500 BPI to GCash transfer",
       transferButtonActive: "Reset ₱500 transfer preview",
       transferAmount: 500,
-      transferNote: "Internal transfers move pesos between wallets without inflating expenses.",
+      transferNote: "Logging an internal transfer updates both wallet balances without counting as an expense.",
       items: [
         { id: "gcash", name: "GCash", kind: "E-Wallet", baseBalance: 3420 },
         { id: "cash", name: "Cash on Hand", kind: "Physical", baseBalance: 1150 },
@@ -259,8 +266,8 @@ export const LANDING_COPY = {
         eyebrow: "Anti-Drift Wallets",
         title: "GCash, Cash & Bank Balances",
         description:
-          "Track every peso across Cash, GCash, Maya, and bank accounts with instant balance updates and transfer support.",
-        highlight: "GCash · Cash · Maya · BPI / BDO",
+          "Keep separate manual wallets for Cash, GCash, Maya, and bank accounts with no bank logins required. Every expense or transfer you log updates the exact wallet balance.",
+        highlight: "Manual tracking · No bank login needed",
       },
       {
         id: "local-import",
@@ -273,10 +280,10 @@ export const LANDING_COPY = {
       {
         id: "goals-budgets",
         eyebrow: "Savings Milestones",
-        title: "Savings Goals & Quick Deposits",
+        title: "Savings Goals & Contributions",
         description:
-          "Set emergency fund or travel targets, make one-tap deposits, and track every milestone toward your peso goal.",
-        highlight: "Emergency Fund 74% · One-tap deposits",
+          "Set emergency fund or travel targets, log one-tap contributions from your wallets, and track every milestone toward your peso goal.",
+        highlight: "Emergency Fund 74% · One-tap contributions",
       },
       {
         id: "monthly-budget",
@@ -303,9 +310,9 @@ export const LANDING_COPY = {
           "Safe-to-Spend subtracts your committed bills, savings targets, and already-logged spending from your income for the current payday cycle, then divides what remains across the days until your next payday. You always know how much you can comfortably spend today without dipping into rent or savings.",
       },
       {
-        question: "Does Aking Ipon support GCash, Maya, and Cash wallets?",
+        question: "Does Aking Ipon connect to GCash, Maya, or my bank accounts?",
         answer:
-          "Yes. You can create and track separate Philippine Peso wallets for Cash, GCash, Maya, and bank accounts so every expense or transfer updates the exact wallet balance and prevents account drift.",
+          "No. Aking Ipon never asks for your bank or e-wallet logins and does not auto-sync transactions. Instead, you create separate Philippine Peso wallets for Cash, GCash, Maya, and bank accounts, then record expenses manually or import your own statements and receipts locally so every wallet balance stays accurate.",
       },
       {
         question: "Is my bank statement or receipt data sent to an AI or external server?",

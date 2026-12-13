@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { PasswordChecklist } from "@/components/auth/password-checklist";
 import { FieldInput } from "@/components/ui/field-input";
+import { IponMark } from "@/components/brand/ipon-mark";
 import { AUTH_STRINGS } from "@/locale/auth";
 
 export function SignUpForm() {
@@ -353,10 +354,13 @@ export function SignUpForm() {
   return (
     <div className="w-full max-w-md flex flex-col gap-6 sm:gap-8">
       {/* Mobile Header (Hidden on Desktop) */}
-      <div className="md:hidden flex items-center gap-2 text-primary">
-        <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">spa</span>
+      <Link
+        href="/"
+        className="md:hidden inline-flex min-h-[44px] w-fit items-center gap-2.5 text-on-surface"
+      >
+        <IponMark size="sm" />
         <span className="font-h2 text-h2 tracking-tight">{AUTH_STRINGS.BRAND_NAME}</span>
-      </div>
+      </Link>
 
       {/* Form Header & Toggle */}
       <div className="flex flex-col gap-5 sm:gap-6">

@@ -35,6 +35,7 @@ export const AUTH_STRINGS = {
   PLACEHOLDER_CONFIRM: "••••••••",
 
   // Buttons & Links
+  LINK_BACK_HOME: "Back to home",
   LINK_FORGOT_PASSWORD: "Forgot password?",
   BTN_LOGIN: "Sign In",
   BTN_LOGIN_LOADING: "Signing in…",

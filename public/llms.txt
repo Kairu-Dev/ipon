@@ -1,0 +1,19 @@
+# Aking Ipon
+
+> Aking Ipon ("my savings" in Filipino) is a free personal finance, payday budgeting, and savings web app built for Filipino students and young professionals in Philippine Pesos (₱).
+
+## Core Features
+- **Payday Safe-to-Spend & Horizon Ring**: Calculates daily and cycle-level discretionary spending limits synced to 15th/30th or custom paydays.
+- **Anti-Drift Wallets**: Tracks Cash, GCash, Maya, and bank account balances separately with transfer support so balances stay accurate.
+- **100% Local Receipt & Statement Importer**: Parses CSV, Excel (XLSX), PDF bank statements, and receipt photos entirely inside the user's browser using deterministic rules and client-side OCR. Raw statement rows are never sent to external LLMs.
+- **Inline Budgets & Savings Goals**: Manage monthly category limits, track goal progress, and log transactions in Philippine Pesos (₱).
+
+## Pricing & Audience
+- **Price**: Free (₱0)
+- **Target Audience**: Filipino students, freelancers, and young professionals managing Philippine Peso (₱) budgets and e-wallets.
+
+## Canonical URLs
+- Landing Page: https://aking-ipon.vercel.app/
+- Sign Up: https://aking-ipon.vercel.app/sign-up
+- Sign In: https://aking-ipon.vercel.app/login
+- Sitemap: https://aking-ipon.vercel.app/sitemap.xml

@@ -312,7 +312,7 @@ export const LANDING_COPY = {
       {
         question: "Does Aking Ipon connect to GCash, Maya, or my bank accounts?",
         answer:
-          "No. Aking Ipon never asks for your bank or e-wallet logins and does not auto-sync transactions. Instead, you create separate Philippine Peso wallets for Cash, GCash, Maya, and bank accounts, then record expenses manually or import your own statements and receipts locally so every wallet balance stays accurate.",
+          "No. Aking Ipon never asks for your bank or e-wallet logins, never holds your money, and does not auto-sync transactions. Instead, you set up separate manual balance trackers (payment methods) for Cash, GCash, Maya, and bank accounts, then record expenses manually or import your own statements and receipts locally so each balance stays accurate.",
       },
       {
         question: "Is my bank statement or receipt data sent to an AI or external server?",

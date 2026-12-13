@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { IponMark } from "@/components/brand/ipon-mark";
 import { AUTH_STRINGS } from "@/locale/auth";
 
 export default function AuthLayout({
@@ -40,16 +43,13 @@ export default function AuthLayout({
         </svg>
 
         {/* Top Brand Mark */}
-        <div className="relative z-10 flex items-center gap-2.5 text-white">
-          <span
-            className="material-symbols-outlined text-3xl"
-            style={{ fontVariationSettings: "'FILL' 1" }}
-            aria-hidden="true"
-          >
-            wb_twilight
-          </span>
+        <Link
+          href="/"
+          className="relative z-10 inline-flex min-h-[44px] w-fit items-center gap-2.5 text-white transition-opacity hover:opacity-90"
+        >
+          <IponMark size="md" className="bg-on-primary/15 text-on-primary shadow-none" />
           <span className="font-h2 text-h2 tracking-tight">{AUTH_STRINGS.BRAND_NAME}</span>
-        </div>
+        </Link>
 
         {/* Center Message */}
         <div className="relative z-10 flex flex-col gap-4">
@@ -76,6 +76,15 @@ export default function AuthLayout({
 
       {/* Right Panel: Auth Forms */}
       <div className="w-full md:w-1/2 lg:w-7/12 flex flex-col items-center px-5 py-6 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:p-10 md:p-12 bg-surface-container-lowest md:h-dvh md:overflow-y-auto overflow-x-clip">
+        <div className="w-full max-w-md mb-4">
+          <Link
+            href="/"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-on-surface-variant transition-colors hover:text-on-surface"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{AUTH_STRINGS.LINK_BACK_HOME}</span>
+          </Link>
+        </div>
         <div className="w-full max-w-md my-auto">
           {children}
         </div>

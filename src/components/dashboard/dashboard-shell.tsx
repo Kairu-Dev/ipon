@@ -11,6 +11,7 @@ import { useEnsureUser } from "@/hooks/use-ensure-user";
 import { UserProfileMenu } from "@/components/dashboard/user-profile-menu";
 import { NotificationCenter } from "@/components/dashboard/notification-center";
 import { OnboardingRedirect } from "@/components/onboarding/onboarding-redirect";
+import { IponMark } from "@/components/brand/ipon-mark";
 import { dashboardLocale } from "@/locale/dashboard";
 import { playUiSound } from "@/lib/sound-effects";
 import {
@@ -143,7 +144,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [isMoreOpen]);
 
-  const brandIcon = isCharlotte ? "wb_twilight" : "spa";
   const brandSubtitle = isCharlotte
     ? dashboardLocale.brand.horizonSubtitle
     : dashboardLocale.brand.emeraldSubtitle;
@@ -157,11 +157,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
         <aside className="hidden md:flex w-64 border-r border-outline-variant/50 bg-surface-container-lowest flex-col p-4 shrink-0">
           <div className="mb-8 px-4 flex items-center gap-3">
-            <div className="w-8 h-8 bg-primary/10 text-primary border border-primary/20 rounded-lg flex items-center justify-center">
-              <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
-                {brandIcon}
-              </span>
-            </div>
+            <IponMark size="sm" />
             <div>
               <div className="text-2xl font-bold tracking-tight text-primary font-h2">Ipon</div>
               <div className="text-on-surface-variant text-xs font-label-xs">{brandSubtitle}</div>
@@ -264,15 +260,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             isSidebarCollapsed ? "justify-center px-0" : "px-2"
           } flex items-center gap-3`}
         >
-          <div className="w-9 h-9 bg-primary/10 text-primary border border-primary/25 rounded-xl flex items-center justify-center shrink-0 shadow-2xs">
-            <span
-              className="material-symbols-outlined text-lg"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-              aria-hidden="true"
-            >
-              {brandIcon}
-            </span>
-          </div>
+          <IponMark size="md" />
           {!isSidebarCollapsed && (
             <div className="min-w-0">
               <div className="text-xl font-extrabold tracking-tight text-primary font-h2 leading-tight">

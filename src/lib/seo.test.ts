@@ -109,6 +109,10 @@ describe("seo foundation", () => {
       display: "standalone",
       background_color: "#f8f9ff",
       theme_color: "#006b2c",
+      icons: expect.arrayContaining([
+        expect.objectContaining({ src: "/icon.svg", type: "image/svg+xml" }),
+        expect.objectContaining({ src: "/apple-icon", type: "image/png" }),
+      ]),
     });
   });
 });

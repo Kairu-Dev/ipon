@@ -630,3 +630,123 @@
     font-size: 16px;
   }
 }
+
+/* ============================================================================
+   6. LANDING STAGESHOW MOTION & MOBILE-NATIVE ERGONOMICS
+   ============================================================================ */
+html {
+  scroll-behavior: smooth;
+}
+@keyframes landing-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-stage-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes landing-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.landing-stage-enter {
+  animation: landing-stage-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.landing-toast-enter {
+  animation: landing-toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.landing-stage-progress {
+  transform-origin: left center;
+  animation: landing-stage-progress 5400ms linear forwards;
+}
+
+.landing-tactile {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.landing-tactile:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-hover-lift {
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .landing-hover-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes landing-cursor-click {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  45% {
+    transform: scale(0.78) translate(1px, 2px);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes landing-btn-click {
+  0% {
+    transform: scale(1) translateX(0);
+  }
+  25% {
+    transform: scale(0.96) translateX(-1.5px);
+  }
+  55% {
+    transform: scale(0.98) translateX(1.5px);
+  }
+  80% {
+    transform: scale(0.99) translateX(-0.5px);
+  }
+  100% {
+    transform: scale(1) translateX(0);
+  }
+}
+
+.landing-cursor-click {
+  transform-origin: 4px 3px;
+  animation: landing-cursor-click 260ms cubic-bezier(0.23, 1, 0.32, 1) 260ms 1 both;
+}
+
+.landing-btn-click {
+  animation: landing-btn-click 320ms cubic-bezier(0.23, 1, 0.32, 1) 260ms 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-stage-enter,
+  .landing-toast-enter,
+  .landing-stage-progress,
+  .landing-cursor-click,
+  .landing-btn-click {
+    animation: none !important;
+  }
+}

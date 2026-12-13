@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Home, { metadata as homeMetadata } from "@/app/page";
@@ -8,11 +9,23 @@ describe("Public Landing Page (/)", () => {
   it("declares the homepage canonical URL on page metadata", () => {
     expect(homeMetadata.alternates?.canonical).toBe("/");
   });
-  it("renders semantic hero heading, primary/secondary CTAs with >=44px touch targets, and feature highlights", () => {
+
+  it("renders the standardized moon brand mark, semantic hero, interactive stageshow, >=44px CTAs, and feature highlights", () => {
     render(<Home />);
+
+    expect(screen.getAllByTestId("ipon-brand-mark").length).toBeGreaterThanOrEqual(
+      1,
+    );
 
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1).toHaveTextContent(LANDING_COPY.hero.title);
+
+    expect(
+      screen.getByRole("tablist", {
+        name: LANDING_COPY.stageshow.tablistLabel,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("payday-horizon-ring")).toBeInTheDocument();
 
     const signUpLinks = screen.getAllByRole("link", {
       name: LANDING_COPY.hero.primaryCta,

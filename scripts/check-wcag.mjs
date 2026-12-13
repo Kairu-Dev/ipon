@@ -174,6 +174,18 @@ const TSX_RULES = [
     allowIf: () => false,
     message: "Translucent bg-primary-container/* or bg-tertiary-fixed/* with on-* text fails WCAG AA; use opaque container bg or text-on-surface.",
   },
+  {
+    name: "outline-variant used as placeholder text color",
+    regex: /placeholder(?:-|:text-)outline-variant/,
+    allowIf: () => false,
+    message: "outline-variant is a border token and fails placeholder contrast; use placeholder:text-on-surface-variant/70.",
+  },
+  {
+    name: "shadcn destructive button variant in dark themes",
+    regex: /variant="destructive"/,
+    allowIf: () => false,
+    message: "variant=\"destructive\" applies translucent dark:bg-destructive/20; use variant=\"danger\" for WCAG-verified error-container contrast.",
+  },
 ];
 
 for (const file of walkTsx(SRC_DIR)) {

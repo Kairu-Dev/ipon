@@ -49,6 +49,9 @@ export default function AuthLayout({
         >
           <IponMark size="md" className="bg-on-primary/15 text-on-primary shadow-none" />
           <span className="font-h2 text-h2 tracking-tight">{AUTH_STRINGS.BRAND_NAME}</span>
+          <span className="rounded-full border border-on-primary/25 bg-on-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-primary">
+            Beta
+          </span>
         </Link>
 
         {/* Center Message */}

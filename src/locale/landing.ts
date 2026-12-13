@@ -46,6 +46,7 @@ export const LANDING_COPY = {
   brand: {
     name: "Aking Ipon",
     shortName: "Ipon",
+    badge: "Beta",
     tagline: "Intentional Personal Finance & Payday Budgeting for Filipinos",
   },
   seo: {

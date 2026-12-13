@@ -263,8 +263,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           <IponMark size="md" />
           {!isSidebarCollapsed && (
             <div className="min-w-0">
-              <div className="text-xl font-extrabold tracking-tight text-primary font-h2 leading-tight">
-                Ipon
+              <div className="flex items-center gap-2">
+                <span className="text-xl font-extrabold tracking-tight text-primary font-h2 leading-tight">
+                  Ipon
+                </span>
+                <span className="rounded-full border border-outline-variant/60 bg-surface-container-low px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
+                  Beta
+                </span>
               </div>
               <div className="text-on-surface-variant text-[11px] font-semibold font-label-xs truncate">
                 {brandSubtitle}

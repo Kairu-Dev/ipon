@@ -659,11 +659,11 @@ export function TransactionList() {
                     </Button>
                     <Button
                       type="button"
-                      variant="destructive"
+                      variant="danger"
                       size="xs"
                       disabled={isBulkDeleting}
                       onClick={() => void handleBulkDelete()}
-                      className="min-h-8 md:min-h-7 h-8 md:h-7 px-2.5 rounded-md bg-error text-on-error hover:bg-error/90 font-label-xs text-xs flex items-center gap-1 shadow-2xs"
+                      className="min-h-8 md:min-h-7 h-8 md:h-7 px-2.5 rounded-md font-label-xs text-xs flex items-center gap-1 shadow-2xs"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>

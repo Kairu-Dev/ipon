@@ -79,6 +79,9 @@ export default function Home() {
             <span className="text-base tracking-tight sm:text-lg">
               {LANDING_COPY.brand.name}
             </span>
+            <span className="rounded-full border border-outline-variant/60 bg-surface-container-low px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+              {LANDING_COPY.brand.badge}
+            </span>
           </Link>
 
           <nav

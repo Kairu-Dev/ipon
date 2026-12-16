@@ -1,4 +1,4 @@
-export const LATEST_CHANGELOG_VERSION = "2026-12-04";
+export const LATEST_CHANGELOG_VERSION = "2026-12-16";
 export const CHANGELOG_SEEN_STORAGE_KEY = "ipon_changelog_seen_version";
 
 export type ChangelogTag = "New" | "Improved" | "Fixed";
@@ -20,14 +20,43 @@ export const CHANGELOG_STRINGS = {
     "Latest features, design refinements, and quality fixes shipped to help you save intentionally.",
   BTN_BACK_DASHBOARD: "Back to Dashboard",
   BADGE_LATEST: "Latest Release",
-  NOTIFICATION_TITLE: "What's New in Ipon (v2.4)",
+  NOTIFICATION_TITLE: "What's New in Ipon (v2.5)",
   NOTIFICATION_MESSAGE:
-    "Full-page Onboarding v2, Reports Vitals & Guided Audit, Budget Presets Gallery, Anti-Drift Wallets, and Inline A2UI Chat.",
-  NOTIFICATION_TIMESTAMP: "Dec 4",
+    "Faster page loads across Dashboard, Goals & Transactions, Monarch-style inline editing, Payday Horizon Ring, and dark-mode contrast polish.",
+  NOTIFICATION_TIMESTAMP: "Dec 16",
   FOOTER_LINK_LABEL: "View all updates",
 } as const;
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
+  {
+    version: "v2.5",
+    date: "December 16, 2026",
+    title: "App-Wide Render Performance, Monarch UX & Dark-Mode Polish",
+    summary:
+      "Snappier navigation across every route, inline-editable budgets and transactions, and stricter accessibility and render-budget safeguards.",
+    highlights: [
+      {
+        tag: "Improved",
+        text: "Repo-wide render optimization cut Savings Goals mount time by ~70% and Transactions by ~22% by gating closed modals/sheets, memoizing transaction rows, and eliminating redundant effect cascades.",
+      },
+      {
+        tag: "New",
+        text: "Monarch-style inline editing for Transactions and Budget rows, grouped sidebar navigation, and an accessible SVG Payday Horizon Ring on the Dashboard.",
+      },
+      {
+        tag: "New",
+        text: "Public Ipon landing page at / with interactive 5-act stageshow, SEO/AEO FAQ metadata, and instant redirect to /dashboard when signed in.",
+      },
+      {
+        tag: "Improved",
+        text: "Reactive AI Spending Insights now refresh automatically when your transactions change while preserving your daily manual refresh quota.",
+      },
+      {
+        tag: "Fixed",
+        text: "Hardened dark-mode contrast on Note/Delete actions, added an app-wide Beta badge, and fixed Statement Rule Studio handoff and UTC date formatting.",
+      },
+    ],
+  },
   {
     version: "v2.4",
     date: "December 4, 2026",

@@ -17,7 +17,7 @@ import {
 } from "@/lib/import/local-document-parser";
 import { Checkbox } from "@/components/ui/checkbox";
 import { StatusPill } from "@/components/ui/status-pill";
-import { formatCurrency } from "@/lib/formatters";
+import { formatCurrency, getLocalDateString } from "@/lib/formatters";
 import {
   loadStatementPresets,
   saveCustomStatementPreset,
@@ -125,9 +125,7 @@ export function StagedImportReview({
     const targetAmt =
       overrideAmount ?? balanceSummary.startingBalance ?? 0;
     if (checked && targetAmt > 0) {
-      const targetDate =
-        balanceSummary.earliestDate ||
-        new Date().toISOString().slice(0, 10);
+      const targetDate = balanceSummary.earliestDate || getLocalDateString();
       const defaultCat =
         categories.find((c) => /allowance|salary|other/i.test(c.value))?.value ??
         categories[0]?.value ??

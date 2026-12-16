@@ -6,6 +6,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useUIStore } from "@/store/ui-store";
+import { useImportStudioStore } from "@/store/import-studio-store";
 import { AddTransactionModal } from "@/components/transactions";
 import { useEnsureUser } from "@/hooks/use-ensure-user";
 import { UserProfileMenu } from "@/components/dashboard/user-profile-menu";
@@ -29,7 +30,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { isCharlotte, isDark } = useTheme();
+  const isAddTransactionModalOpen = useUIStore((s) => s.isAddTransactionModalOpen);
   const setAddTransactionModalOpen = useUIStore((s) => s.setAddTransactionModalOpen);
+  const hasImportStudioSession = useImportStudioStore(
+    (s) => s.session !== null || s.result !== null
+  );
   const isSidebarCollapsed = useUIStore((s) => s.isSidebarCollapsed);
   const setSidebarCollapsed = useUIStore((s) => s.setSidebarCollapsed);
   const toggleSidebarCollapsed = useUIStore((s) => s.toggleSidebarCollapsed);
@@ -620,7 +625,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Global Modals */}
-      <AddTransactionModal />
+      {(isAddTransactionModalOpen || hasImportStudioSession) && <AddTransactionModal />}
       <OnboardingRedirect enabled={isReady} />
     </div>
   );

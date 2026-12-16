@@ -13,6 +13,14 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
+const CAPABILITIES = [
+  { icon: "receipt_long", title: "Log Transactions", desc: "Quickly track your money. Say 'I spent ₱500 on Jollibee' or 'Got my ₱15000 salary'." },
+  { icon: "account_balance_wallet", title: "Manage Budgets", desc: "Set limits to control your spending. Say 'Set my food budget to ₱5000'." },
+  { icon: "flag", title: "Create Savings Goals", desc: "Plan for the future. Say 'Create a goal for a new laptop for ₱50000'." },
+  { icon: "savings", title: "Contribute to Goals", desc: "Update your progress. Say 'Add ₱1000 to my laptop goal'." },
+  { icon: "monitoring", title: "Smart Affordability Check", desc: "Ask 'Can I afford a ₱200 coffee?' Ipon AI checks your actual remaining balance and budget limits to give a safe, realistic verdict." },
+] as const;
+
 interface ChatInputProps {
   onSend: (message: string) => void;
   disabled: boolean;
@@ -35,20 +43,12 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
     }
   };
 
-  const capabilities = [
-    { icon: "receipt_long", title: "Log Transactions", desc: "Quickly track your money. Say 'I spent ₱500 on Jollibee' or 'Got my ₱15000 salary'." },
-    { icon: "account_balance_wallet", title: "Manage Budgets", desc: "Set limits to control your spending. Say 'Set my food budget to ₱5000'." },
-    { icon: "flag", title: "Create Savings Goals", desc: "Plan for the future. Say 'Create a goal for a new laptop for ₱50000'." },
-    { icon: "savings", title: "Contribute to Goals", desc: "Update your progress. Say 'Add ₱1000 to my laptop goal'." },
-    { icon: "monitoring", title: "Smart Affordability Check", desc: "Ask 'Can I afford a ₱200 coffee?' Ipon AI checks your actual remaining balance and budget limits to give a safe, realistic verdict." },
-  ];
-
   return (
     <div className="absolute bottom-0 left-0 right-0 p-4 bg-surface-container-lowest border-t border-outline-variant/40">
       <div className="max-w-3xl mx-auto relative flex items-center">
         <Dialog>
           <DialogTrigger render={<button className="absolute left-3 text-on-surface-variant transition-colors p-2 hover:text-primary hover:bg-primary/5 rounded-full" type="button" aria-label="Help Guide" />}>
-              <span className="material-symbols-outlined text-xl" aria-hidden="true">help</span>
+            <span className="material-symbols-outlined text-xl" aria-hidden="true">help</span>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
@@ -61,8 +61,8 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4 max-h-[60vh] overflow-y-auto pr-2">
-              {capabilities.map((item, i) => (
-                <div key={i} className="flex items-start gap-4 p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/40 shadow-sm">
+              {CAPABILITIES.map((item) => (
+                <div key={item.title} className="flex items-start gap-4 p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/40 shadow-sm">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-primary" aria-hidden="true">{item.icon}</span>
                   </div>

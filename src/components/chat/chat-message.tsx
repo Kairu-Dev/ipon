@@ -275,7 +275,7 @@ export function ChatMessage({ role, content }: ChatMessageProps) {
       </div>
 
       {/* Google A2UI Response Inspector Modal */}
-      {hasA2uiWidget && (
+      {hasA2uiWidget && isA2uiModalOpen && (
         <Dialog open={isA2uiModalOpen} onOpenChange={setIsA2uiModalOpen}>
           <DialogContent className="sm:max-w-lg bg-surface-container-lowest p-0 overflow-hidden border border-outline-variant/60 rounded-t-3xl sm:rounded-3xl shadow-2xl gap-0">
             <DialogHeader className="px-6 pr-12 py-4 border-b border-outline-variant/40 bg-gradient-to-r from-primary/[0.08] via-surface-container-low to-surface-container-lowest">

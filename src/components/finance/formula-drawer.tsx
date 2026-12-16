@@ -49,50 +49,52 @@ export function FormulaDrawer({
         <span>{triggerLabel}</span>
       </button>
 
-      <Dialog open={open} onOpenChange={setOpen} modal={false}>
-        <DialogContent
-          variant="drawer"
-          hideOverlayOnDesktop
-          className="bg-surface-container-lowest p-0 overflow-hidden flex flex-col gap-0 sm:w-[420px] max-h-[85dvh] sm:max-h-none"
-        >
-          <DialogHeader className="px-5 pr-14 py-4 border-b border-outline-variant/40 bg-surface-container-lowest gap-0.5">
-            <DialogTitle className="font-h3 text-base sm:text-lg font-bold text-on-surface">
-              {f.DRAWER_TITLE}
-            </DialogTitle>
-            <DialogDescription className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-              {f.DRAWER_SUBTITLE}
-            </DialogDescription>
-          </DialogHeader>
+      {open && (
+        <Dialog open={open} onOpenChange={setOpen} modal={false}>
+          <DialogContent
+            variant="drawer"
+            hideOverlayOnDesktop
+            className="bg-surface-container-lowest p-0 overflow-hidden flex flex-col gap-0 sm:w-[420px] max-h-[85dvh] sm:max-h-none"
+          >
+            <DialogHeader className="px-5 pr-14 py-4 border-b border-outline-variant/40 bg-surface-container-lowest gap-0.5">
+              <DialogTitle className="font-h3 text-base sm:text-lg font-bold text-on-surface">
+                {f.DRAWER_TITLE}
+              </DialogTitle>
+              <DialogDescription className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
+                {f.DRAWER_SUBTITLE}
+              </DialogDescription>
+            </DialogHeader>
 
-          <div className="p-5 overflow-y-auto space-y-3 flex-1">
-            {items.map((item) => (
-              <div
-                key={item.title}
-                className="p-4 rounded-xl bg-surface-container-low/75 border border-outline-variant/40 space-y-1.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-label-md text-sm font-bold text-on-surface">
-                    {item.title}
-                  </h3>
-                  {item.liveValue && (
-                    <span className="font-currency text-sm font-bold text-primary tabular-nums">
-                      {item.liveValue}
-                    </span>
+            <div className="p-5 overflow-y-auto space-y-3 flex-1">
+              {items.map((item) => (
+                <div
+                  key={item.title}
+                  className="p-4 rounded-xl bg-surface-container-low/75 border border-outline-variant/40 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-label-md text-sm font-bold text-on-surface">
+                      {item.title}
+                    </h3>
+                    {item.liveValue && (
+                      <span className="font-currency text-sm font-bold text-primary tabular-nums">
+                        {item.liveValue}
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-body-sm text-xs text-on-surface leading-relaxed">
+                    {item.formula}
+                  </p>
+                  {item.detail && (
+                    <p className="font-body-sm text-[11px] text-on-surface-variant tabular-nums">
+                      {item.detail}
+                    </p>
                   )}
                 </div>
-                <p className="font-body-sm text-xs text-on-surface leading-relaxed">
-                  {item.formula}
-                </p>
-                {item.detail && (
-                  <p className="font-body-sm text-[11px] text-on-surface-variant tabular-nums">
-                    {item.detail}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </DialogContent>
-      </Dialog>
+              ))}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </>
   );
 }

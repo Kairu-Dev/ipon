@@ -118,7 +118,7 @@ export function TransactionList() {
     return () => observer.disconnect();
   }, [status, loadMore]);
 
-  const groupedTransactions = groupByDate(results);
+  const groupedTransactions = useMemo(() => groupByDate(results), [results]);
 
   const selectableTransactions = useMemo(
     () => results.filter((tx) => !tx.goalId),
@@ -268,6 +268,13 @@ export function TransactionList() {
       }
     },
     [deleteTransaction]
+  );
+
+  const handleDeleteRow = useCallback(
+    (item: Doc<"transactions">) => {
+      void handleDelete(item);
+    },
+    [handleDelete]
   );
 
   const handleBulkDelete = useCallback(async () => {
@@ -707,7 +714,7 @@ export function TransactionList() {
                       onToggleSelect={handleToggleSelect}
                       onInlineUpdate={handleInlineUpdate}
                       onEdit={handleEdit}
-                      onDelete={(item) => void handleDelete(item)}
+                      onDelete={handleDeleteRow}
                     />
                   ))}
                 </div>

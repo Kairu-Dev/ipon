@@ -10,10 +10,10 @@ export function OnboardingRedirect({ enabled = true }: { enabled?: boolean }) {
   const currentUser = useQuery(api.users.getCurrentUser, enabled ? {} : "skip");
 
   useEffect(() => {
-    if (enabled && currentUser?.onboardingStatus === "pending") {
+    if (currentUser?.onboardingStatus === "pending") {
       router.replace("/onboarding");
     }
-  }, [enabled, currentUser?.onboardingStatus, router]);
+  }, [currentUser?.onboardingStatus, router]);
 
   return null;
 }

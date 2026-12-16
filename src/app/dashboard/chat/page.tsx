@@ -75,6 +75,7 @@ export default function ChatPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isExecuting, setIsExecuting] = useState(false);
   const [isUndoing, setIsUndoing] = useState(false);
+  const [isMobileContextOpen, setIsMobileContextOpen] = useState(false);
   const [error, setError] = useState<ErrorState | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -277,12 +278,12 @@ export default function ChatPage() {
               </button>
             )}
             <div className="lg:hidden">
-              <Sheet>
+              <Sheet open={isMobileContextOpen} onOpenChange={setIsMobileContextOpen}>
                 <SheetTrigger render={<button className="text-on-surface-variant hover:text-primary transition-colors p-2 hover:bg-primary/5 rounded-full" type="button" aria-label="View Monthly Context" />}>
                   <span className="material-symbols-outlined text-xl" aria-hidden="true">analytics</span>
                 </SheetTrigger>
                 <SheetContent side="right" className="w-[85vw] sm:w-[400px] overflow-y-auto pt-10">
-                  <MonthlyChatContext currentMonth={currentMonth} />
+                  {isMobileContextOpen && <MonthlyChatContext currentMonth={currentMonth} />}
                 </SheetContent>
               </Sheet>
             </div>

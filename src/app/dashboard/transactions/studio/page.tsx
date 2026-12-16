@@ -175,8 +175,8 @@ function StudioWorkspace({ session }: { session: StudioSession }) {
   };
 
   const handleDone = () => {
-    setResult({ rows, rawLines });
     setAddTransactionModalOpen(true);
+    setResult({ rows, rawLines });
     router.push("/dashboard/transactions");
   };
 

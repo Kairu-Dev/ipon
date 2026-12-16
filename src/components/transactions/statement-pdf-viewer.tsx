@@ -73,14 +73,11 @@ export function StatementPdfViewer({
 
   useEffect(() => {
     const node = containerRef.current;
-    if (!node) return;
-    const measure = () => {
+    if (!node || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
       const next = Math.floor(node.clientWidth);
       if (next > 120) setWidth(Math.min(next, 1480));
-    };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);

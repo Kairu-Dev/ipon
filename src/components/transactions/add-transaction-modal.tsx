@@ -15,6 +15,7 @@ import { FieldInput } from "@/components/ui/field-input";
 import { FieldSelect } from "@/components/ui/field-select";
 import { StatusPill } from "@/components/ui/status-pill";
 import { cn } from "@/lib/utils";
+import { getLocalDateString } from "@/lib/formatters";
 import { TRANSACTIONS_STRINGS as t } from "@/locale/transactions";
 import { IMPORT_STRINGS as im } from "@/locale/import";
 import {
@@ -48,12 +49,6 @@ import {
 } from "lucide-react";
 
 const FOREIGN_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "AUD", "SGD", "CAD"] as const;
-
-const getLocalDateString = () => {
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
 
 export function AddTransactionModal() {
   const isAddTransactionModalOpen = useUIStore((s) => s.isAddTransactionModalOpen);
@@ -91,7 +86,23 @@ export function AddTransactionModal() {
   const [stagedRawLines, setStagedRawLines] = useState<RawStatementLineInfo[]>([]);
   const [stagedPdfFiles, setStagedPdfFiles] = useState<Record<string, File>>({});
   const [stagedRevision, setStagedRevision] = useState(0);
-  const [isTransferMode, setIsTransferMode] = useState(false);
+  const modeSyncKey = isAddTransactionModalOpen
+    ? editingTransaction
+      ? `edit:${String(editingTransaction._id)}`
+      : `create:${transactionModalInitialMode ?? "default"}`
+    : "closed";
+  const [prevModeSyncKey, setPrevModeSyncKey] = useState(modeSyncKey);
+  const [isTransferMode, setIsTransferMode] = useState(
+    () => !editingTransaction && transactionModalInitialMode === "transfer"
+  );
+  if (prevModeSyncKey !== modeSyncKey) {
+    setPrevModeSyncKey(modeSyncKey);
+    if (isAddTransactionModalOpen) {
+      setIsTransferMode(
+        !editingTransaction && transactionModalInitialMode === "transfer"
+      );
+    }
+  }
   const [transferFrom, setTransferFrom] = useState("Cash");
   const [transferTo, setTransferTo] = useState("GCash");
   const [transferAmount, setTransferAmount] = useState("");
@@ -146,7 +157,6 @@ export function AddTransactionModal() {
       const targetId = String(editingTransaction._id);
       if (hydratedTxIdRef.current !== targetId) {
         hydratedTxIdRef.current = targetId;
-        setIsTransferMode(false);
         reset({
           type: editingTransaction.type,
           amount: editingTransaction.amount,
@@ -161,10 +171,8 @@ export function AddTransactionModal() {
       const createKey = `__create__:${transactionModalInitialMode ?? "default"}`;
       if (hydratedTxIdRef.current !== createKey) {
         hydratedTxIdRef.current = createKey;
-        const nextIsTransfer = transactionModalInitialMode === "transfer";
         const nextType =
           transactionModalInitialMode === "income" ? "income" : "expense";
-        setIsTransferMode(nextIsTransfer);
         reset({
           type: nextType,
           amount: 0,

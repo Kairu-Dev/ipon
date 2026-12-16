@@ -4,6 +4,9 @@ import { useUIStore } from "@/store/ui-store";
 import { CreateGoalModal, GoalGrid, ContributeGoalSheet, DeleteGoalDialog } from "@/components/goals";
 
 export default function SavingsGoalsPage() {
+  const isCreateGoalModalOpen = useUIStore((s) => s.isCreateGoalModalOpen);
+  const isContributeGoalPanelOpen = useUIStore((s) => s.isContributeGoalPanelOpen);
+  const deletingGoalId = useUIStore((s) => s.deletingGoalId);
   const setCreateGoalModalOpen = useUIStore((s) => s.setCreateGoalModalOpen);
   const setEditingGoalId = useUIStore((s) => s.setEditingGoalId);
 
@@ -29,9 +32,9 @@ export default function SavingsGoalsPage() {
 
       <GoalGrid />
 
-      <CreateGoalModal />
-      <ContributeGoalSheet />
-      <DeleteGoalDialog />
+      {isCreateGoalModalOpen && <CreateGoalModal />}
+      {isContributeGoalPanelOpen && <ContributeGoalSheet />}
+      {deletingGoalId && <DeleteGoalDialog />}
     </>
   );
 }

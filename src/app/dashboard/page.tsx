@@ -16,10 +16,14 @@ import {
 } from "@/components/goals";
 import { dashboardLocale } from "@/locale/dashboard";
 import { useTheme } from "@/lib/theme";
+import { useUIStore } from "@/store/ui-store";
 
 export default function DashboardPage() {
   const currentUser = useQuery(api.users.getCurrentUser);
   const { isCharlotte } = useTheme();
+  const isContributeGoalPanelOpen = useUIStore((s) => s.isContributeGoalPanelOpen);
+  const isCreateGoalModalOpen = useUIStore((s) => s.isCreateGoalModalOpen);
+  const deletingGoalId = useUIStore((s) => s.deletingGoalId);
 
   const trimmedName = currentUser?.name?.trim();
   const firstName =
@@ -65,9 +69,9 @@ export default function DashboardPage() {
         </aside>
       </section>
 
-      <ContributeGoalSheet />
-      <CreateGoalModal />
-      <DeleteGoalDialog />
+      {isContributeGoalPanelOpen && <ContributeGoalSheet />}
+      {isCreateGoalModalOpen && <CreateGoalModal />}
+      {deletingGoalId && <DeleteGoalDialog />}
     </>
   );
 }

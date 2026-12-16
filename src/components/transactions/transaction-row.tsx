@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { memo, useState, useRef } from "react";
 import Link from "next/link";
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "@/constants/transactions";
 import { ICON_MAP } from "@/constants/icons";
@@ -21,7 +21,7 @@ export type InlineTransactionPatch = Partial<
   Pick<Doc<"transactions">, "title" | "category" | "paymentMethod" | "amount">
 >;
 
-export function TransactionRow({
+export const TransactionRow = memo(function TransactionRow({
   transaction,
   customIcon,
   selected,
@@ -517,4 +517,4 @@ export function TransactionRow({
       </div>
     </div>
   );
-}
+});

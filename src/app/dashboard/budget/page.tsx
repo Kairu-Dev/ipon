@@ -891,14 +891,16 @@ export default function BudgetPage() {
       )}
 
       {/* Add Category Modal */}
-      <AddCategoryModal
-        open={isAddModalOpen}
-        onOpenChange={setIsAddModalOpen}
-        existingCategories={allExistingNames}
-        onAdd={(name, limit, icon, description) => {
-          void handleAddCategory(name, limit, icon, description);
-        }}
-      />
+      {isAddModalOpen && (
+        <AddCategoryModal
+          open={isAddModalOpen}
+          onOpenChange={setIsAddModalOpen}
+          existingCategories={allExistingNames}
+          onAdd={(name, limit, icon, description) => {
+            void handleAddCategory(name, limit, icon, description);
+          }}
+        />
+      )}
     </div>
   );
 }
